@@ -1,0 +1,94 @@
+--// Brainrot Mini Panel (Same Style as Picture)
+if game.CoreGui:FindFirstChild("BrainrotPanel") then
+    game.CoreGui.BrainrotPanel:Destroy()
+end
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "BrainrotPanel"
+gui.Parent = game.CoreGui
+
+-- Main Frame
+local main = Instance.new("Frame")
+main.Size = UDim2.new(0, 260, 0, 230)
+main.Position = UDim2.new(0.05, 0, 0.3, 0)
+main.BackgroundColor3 = Color3.fromRGB(15, 15, 18)
+main.BorderSizePixel = 0
+main.Active = true
+main.Draggable = true
+main.Parent = gui
+
+local corner = Instance.new("UICorner", main)
+corner.CornerRadius = UDim.new(0, 10)
+
+-- Title Bar
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, -40, 0, 35)
+title.Position = UDim2.new(0, 10, 0, 0)
+title.BackgroundTransparency = 1
+title.Text = "injection - piter"
+title.Font = Enum.Font.GothamBold
+title.TextSize = 16
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.Parent = main
+
+-- Minimize Button
+local minBtn = Instance.new("TextButton")
+minBtn.Size = UDim2.new(0, 30, 0, 30)
+minBtn.Position = UDim2.new(1, -35, 0, 2)
+minBtn.BackgroundColor3 = Color3.fromRGB(120, 60, 255)
+minBtn.Text = "-"
+minBtn.Font = Enum.Font.GothamBold
+minBtn.TextSize = 22
+minBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+minBtn.Parent = main
+
+local minCorner = Instance.new("UICorner", minBtn)
+minCorner.CornerRadius = UDim.new(0, 8)
+
+-- Log Text
+local log = Instance.new("TextLabel")
+log.Size = UDim2.new(1, -20, 0, 25)
+log.Position = UDim2.new(0, 10, 0, 40)
+log.Text = "[LOG] Top Brainrot Detector activated."
+log.Font = Enum.Font.Gotham
+log.TextSize = 13
+log.BackgroundTransparency = 1
+log.TextColor3 = Color3.fromRGB(255, 255, 255)
+log.TextXAlignment = Enum.TextXAlignment.Left
+log.Parent = main
+
+-- Function to make purple buttons
+local function createButton(text, y)
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.new(1, -20, 0, 42)
+    btn.Position = UDim2.new(0, 10, 0, y)
+    btn.BackgroundColor3 = Color3.fromRGB(150, 80, 255)
+    btn.Text = text
+    btn.Font = Enum.Font.GothamBold
+    btn.TextSize = 15
+    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    btn.Parent = main
+
+    local c = Instance.new("UICorner", btn)
+    c.CornerRadius = UDim.new(0, 8)
+
+    return btn
+end
+
+-- Buttons (translated correctly)
+local b1 = createButton("Save Position", 70)
+local b2 = createButton("Teleport", 120)
+local b3 = createButton("ESP Best - Brainrot", 170)
+
+-- Minimize toggle
+local minimized = false
+minBtn.MouseButton1Click:Connect(function()
+    minimized = not minimized
+    b1.Visible = not minimized
+    b2.Visible = not minimized
+    b3.Visible = not minimized
+    log.Visible = not minimized
+
+    minBtn.Text = minimized and "+" or "-"
+end)
